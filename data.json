@@ -98,7 +98,13 @@
       "tech": "Python, NumPy, Machine Learning, Optimization, GPU Computing."
     }
   ],
-  "certifications": [],
+  "certifications": [
+    {
+      "name": "TCS iON Career Edge - Young Professional",
+      "issuer": "TCS iON (Tata Consultancy Services)",
+      "year": "2026"
+    }
+  ],
   "languages": [
     {
       "name": "English",
@@ -146,7 +152,7 @@
       "education": true,
       "skills": true,
       "projects": true,
-      "certifications": false,
+      "certifications": true,
       "languages": true
     },
     "attachLinksToAbout": false
