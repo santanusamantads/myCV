@@ -249,7 +249,7 @@ section h2::after {
   background: var(--line);
 }
 
-/* ===== Post-Splash Hero Card ===== */
+/* ===== Hero Card ===== */
 .hero {
   display: flex;
   gap: 2rem;
@@ -538,103 +538,6 @@ a.custom-link:hover,
 .item h3 a:hover {
   text-decoration: underline;
   opacity: 0.85;
-}
-
-/* ===== Welcoming Splash Screen Overlay ===== */
-.welcome-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.welcome-overlay.hide-welcome {
-  opacity: 0;
-  transform: translateY(-20px) scale(0.98);
-  pointer-events: none;
-}
-
-.welcome-card {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 2.8rem 3.5rem;
-  background: color-mix(in srgb, var(--card) 85%, transparent);
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
-  animation: welcomePop 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.welcome-avatar-wrapper {
-  position: relative;
-  width: 125px;
-  height: 125px;
-  margin-bottom: 1.2rem;
-}
-
-.welcome-avatar {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3.5px solid var(--accent);
-  box-shadow: 0 0 25px color-mix(in srgb, var(--accent) 55%, transparent);
-  animation: avatarPulse 2s infinite ease-in-out;
-}
-
-.welcome-badge {
-  font-size: 0.8rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-  padding: 0.3rem 1rem;
-  border-radius: 999px;
-  margin-bottom: 0.8rem;
-  font-weight: 600;
-}
-
-.welcome-name {
-  font-size: clamp(1.8rem, 4vw, 2.7rem);
-  font-weight: 700;
-  color: var(--text);
-  letter-spacing: -0.02em;
-}
-
-.welcome-line {
-  width: 0;
-  height: 3px;
-  background: var(--accent);
-  border-radius: 99px;
-  margin: 0.9rem 0;
-  animation: lineExpand 0.7s 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.welcome-sub {
-  color: var(--muted);
-  font-size: 1.05rem;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 1.6rem;
-}
-
-.typewriter-cursor {
-  color: var(--accent);
-  animation: blink 0.8s infinite;
-  margin-left: 2px;
-  font-weight: 700;
 }
 
 /* Floating Back To Top Button */
@@ -986,31 +889,6 @@ textarea {
 }
 
 /* ===== Keyframes & Animations ===== */
-@keyframes welcomePop {
-  0% {
-    opacity: 0;
-    transform: scale(0.9) translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes avatarPulse {
-  0%, 100% {
-    box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 40%, transparent);
-  }
-  50% {
-    box-shadow: 0 0 35px color-mix(in srgb, var(--accent) 70%, transparent);
-  }
-}
-
-@keyframes lineExpand {
-  0% { width: 0; }
-  100% { width: 60px; }
-}
-
 @keyframes zoomIn {
   from {
     transform: scale(0.7);
@@ -1027,11 +905,6 @@ textarea {
   to { opacity: 1; }
 }
 
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
 /* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
@@ -1039,9 +912,6 @@ textarea {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-  .welcome-overlay {
-    display: none !important;
   }
 }
 
@@ -1094,9 +964,6 @@ textarea {
   .chips {
     justify-content: center !important;
   }
-  .welcome-card {
-    padding: 2.2rem 1.5rem;
-  }
 }
 
 @media (max-width: 360px) {
@@ -1108,7 +975,6 @@ textarea {
 /* Print Stylesheet */
 @media print {
   .no-print,
-  .welcome-overlay,
   .topbar,
   .back-to-top,
   .bg-glow-orb {

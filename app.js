@@ -835,46 +835,6 @@ function setupScrollSpy() {
   sections.forEach(sec => observer.observe(sec));
 }
 
-/* Typewriter animation controller for intro splash */
-function startTypewriter() {
-  const el = $('#welcomeTypewriter');
-  if (!el) return;
-  const phrases = [
-    'Data Science & AI Student',
-    'Machine Learning Enthusiast',
-    'Problem Solver'
-  ];
-  let phraseIdx = 0;
-  let charIdx = 0;
-  let isDeleting = false;
-
-  function typeTick() {
-    const current = phrases[phraseIdx];
-    if (isDeleting) {
-      el.textContent = current.substring(0, charIdx - 1);
-      charIdx--;
-    } else {
-      el.textContent = current.substring(0, charIdx + 1);
-      charIdx++;
-    }
-
-    let speed = isDeleting ? 40 : 80;
-
-    if (!isDeleting && charIdx === current.length) {
-      speed = 1200; // Pause at end of phrase
-      isDeleting = true;
-    } else if (isDeleting && charIdx === 0) {
-      isDeleting = false;
-      phraseIdx = (phraseIdx + 1) % phrases.length;
-      speed = 400; // Pause before typing next phrase
-    }
-
-    setTimeout(typeTick, speed);
-  }
-
-  typeTick();
-}
-
 /* ---------- Boot & Initialization ---------- */
 async function load() {
   let stored = null;
@@ -963,28 +923,6 @@ async function load() {
       photoModal.hidden = true;
     }
   });
-
-  /* Welcoming Intro Splash Controller with Session Storage */
-  const splash = $('#welcomeSplash');
-  const splashImg = $('#welcomePhoto');
-
-  if (splash) {
-    const hasSeenWelcome = sessionStorage.getItem('cv_welcome_shown');
-    if (hasSeenWelcome) {
-      splash.remove();
-    } else {
-      if (splashImg && data.profile && data.profile.photo) {
-        splashImg.src = data.profile.photo;
-      }
-      startTypewriter();
-
-      setTimeout(() => {
-        splash.classList.add('hide-welcome');
-        sessionStorage.setItem('cv_welcome_shown', 'true');
-        setTimeout(() => splash.remove(), 700);
-      }, 2400);
-    }
-  }
 
   wireEditor();
 })();
